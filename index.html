@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Omkar's Love Page 🖤</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to top right, #ffc9de, #ffd1dc);
+  font-family: Arial;
+  overflow: hidden;
+}
+
+/* 💖 Floating Hearts */
+.heart {
+  width: 20px;
+  height: 20px;
+  background-color: black;
+  position: absolute;
+  top: 100%;
+  transform: rotate(-45deg);
+  animation: floatUp 8s linear infinite;
+  opacity: 0;
+  z-index: 0;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background-color: black;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: 10px; top: 0; }
+
+@keyframes floatUp {
+  0% { top: 100%; opacity: 0; }
+  10% { opacity: 1; }
+  100% { top: -10%; opacity: 0; }
+}
+
+/* 🤗😘 Emoji Float (last page) */
+.emoji {
+  position: absolute;
+  font-size: 26px;
+  animation: floatEmoji 5s linear infinite;
+}
+
+@keyframes floatEmoji {
+  0% { top: 100%; opacity: 0; }
+  10% { opacity: 1; }
+  100% { top: -10%; opacity: 0; }
+}
+
+/* 📦 Center Container */
+.container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  z-index: 5;
+}
+
+.text {
+  font-size: 1.6rem;
+  margin: 15px;
+  white-space: pre-line;
+}
+
+img {
+  width: 200px;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: black; color: white; position: absolute; }
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+  <source src="bairan.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div id="text" class="text"></div>
+  <img id="img" src="">
+  
+  <div id="buttons">
+    <button class="yes" onclick="nextStep()">Yes 💖</button>
+    <button class="no" id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<script>
+
+const steps = [
+  {
+    text: "Hey Kanmani (Saaya) 💖\nDo you wanna know how much I love you?",
+    img: "pic1.jpg",
+    buttons: "both"
+  },
+
+  {
+    text: "Your hair is honestly one of my favorite things about you 🖤\nThose soft curls you get after a bath... I could just sit and play with them forever.\nI still remember that smell — it stays in my mind.\nI know you’ll never tell me the shampoo name 😌 but somehow that just makes it more special.\nEvery time I think of it, I go a little crazy.\nDo you wanna know more?",
+    img: "pic2.jpg",
+    buttons: "yes"
+  },
+
+  {
+    text: "Your eyes… I don’t even have the right words for them 🥺\nThey are so beautiful that I feel like just looking at them forever.\nAnd when something gets into your eyes, I just want to do that little ‘foo foo’ and make it better.\nI want to see myself in your eyes every single day.\nThey hold a kind of peace I can’t explain.\nDo you wanna know more?",
+    img: "pic3.jpg",
+    buttons: "yes"
+  },
+
+  {
+    text: "And your smile… it’s dangerous for me 😭💖\nThat one dimple, your milk white teeth, and those soft pink lips you always end up biting...\nI swear I lose myself every time.\nSometimes I just want to hold you close and feel that smile right next to me.\nYou don’t even realize how crazy you make me feel.\nDo you wanna know more?",
+    img: "pic4.jpg",
+    buttons: "yes"
+  },
+
+  {
+    text: "I just want you to know how proud I am of you 💖\nEverything you do, the way you carry yourself, the way you handle things… it all amazes me.\nYou deserve the world and so much more.\nAnd no matter what happens, I’ll always be right here for you — loving you, supporting you, choosing you.\nAlways.",
+    img: "pic5.jpg",
+    buttons: "none"
+  }
+];
+
+let step = 0;
+let musicStarted = false;
+
+const textEl = document.getElementById("text");
+const imgEl = document.getElementById("img");
+const btnDiv = document.getElementById("buttons");
+const noBtn = document.getElementById("noBtn");
+
+/* ▶️ Next Step */
+function nextStep() {
+
+  // 🎵 Start music on first click
+  if (!musicStarted) {
+    document.getElementById("music").play();
+    musicStarted = true;
+  }
+
+  step++;
+
+  if (step >= steps.length) {
+    finalLove();
+    return;
+  }
+
+  showStep();
+}
+
+/* 📺 Show Step */
+function showStep() {
+  const current = steps[step];
+  textEl.innerText = current.text;
+  imgEl.src = current.img;
+
+  if (current.buttons === "both") {
+    btnDiv.style.display = "block";
+    noBtn.style.display = "inline-block";
+  } else if (current.buttons === "yes") {
+    btnDiv.style.display = "block";
+    noBtn.style.display = "none";
+  } else {
+    btnDiv.style.display = "none";
+  }
+}
+
+/* 😈 NO Button Runs Away */
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.top = Math.random() * window.innerHeight + "px";
+  noBtn.style.left = Math.random() * window.innerWidth + "px";
+});
+
+/* 💖 Floating Hearts Background */
+for (let i = 0; i < 30; i++) {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(heart);
+}
+
+/* 🤗😘 Final Page Emoji Shower */
+function finalLove() {
+  textEl.innerText = "I love you so much Kanmani 💖";
+  imgEl.src = "pic6.jpg";
+
+  for (let i = 0; i < 60; i++) {
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.innerText = Math.random() > 0.5 ? "😘" : "🤗";
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(emoji);
+  }
+}
+
+/* 🚀 Start */
+showStep();
+
+</script>
+
+</body>
+</html>
